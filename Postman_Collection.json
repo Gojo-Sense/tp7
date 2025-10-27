@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Bank Account REST API",
+    "description": "Postman collection for testing Bank Account REST API with JAX-RS",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Comptes",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/banque/comptes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "banque", "comptes"]
+        }
+      }
+    },
+    {
+      "name": "Create Compte - COURANT",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"solde\\\": 5000.0,\\n  \\\"dateCreation\\\": \\\"2025-10-27\\\",\\n  \\\"type\\\": \\\"COURANT\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/banque/comptes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "banque", "comptes"]
+        }
+      }
+    },
+    {
+      "name": "Create Compte - EPARGNE",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"solde\\\": 10000.0,\\n  \\\"dateCreation\\\": \\\"2025-10-26\\\",\\n  \\\"type\\\": \\\"EPARGNE\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/banque/comptes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "banque", "comptes"]
+        }
+      }
+    },
+    {
+      "name": "Get Compte by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/banque/comptes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "banque", "comptes", "1"]
+        }
+      }
+    },
+    {
+      "name": "Update Compte",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\\n  \\\"solde\\\": 7500.0,\\n  \\\"dateCreation\\\": \\\"2025-10-27\\\",\\n  \\\"type\\\": \\\"EPARGNE\\\"\\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8082/api/banque/comptes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "banque", "comptes", "1"]
+        }
+      }
+    },
+    {
+      "name": "Delete Compte",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8082/api/banque/comptes/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8082",
+          "path": ["api", "banque", "comptes", "1"]
+        }
+      }
+    }
+  ]
+}
+

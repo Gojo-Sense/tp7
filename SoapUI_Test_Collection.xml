@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project xmlns:con="http://eviware.com/soapui/config" name="Bank API Test Project" activeEnvironment="Default" resourceRoot="${projectDir}" soapVersion="1_1" runType="SEQUENTIAL" abortOnError="false" testFailOnErrors="false" orderedRun="true">
+    <con:description>SoapUI Project for testing the Bank Account REST API with JAX-RS</con:description>
+    <con:settings/>
+    <con:interface xsi:type="con:RestInterface" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bindingType="SOAP" name="Bank API" type="rest" basePath="/api/banque">
+        <con:property name="namespace"/>
+        <con:description>Bank Account Management API</con:description>
+    </con:interface>
+    <con:testSuite name="Bank Account API Tests">
+        <con:settings/>
+        <con:runType>SEQUENTIAL</con:runType>
+        <con:testCase name="Test Get All Comptes">
+            <con:settings/>
+            <con:testStep xsi:type="con:RestTestRequestStep" name="Get All Comptes" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:settings/>
+                <con:config xsi:type="con:RestRequest" name="Get All Comptes" resourcePath="/comptes" URI="http://localhost:8082/api/banque/comptes" method="GET">
+                    <con:settings>
+                        <con:setting id="http.socket.timeout">0</con:setting>
+                        <con:setting id="http.request.timeout">0</con:setting>
+                        <con:setting id="http.leaveHttpConnectionOpen">false</con:setting>
+                    </con:settings>
+                    <con:parameters/>
+                    <con:representation>
+                        <con:mediaType>application/json</con:mediaType>
+                    </con:representation>
+                </con:config>
+            </con:testStep>
+        </con:testCase>
+        <con:testCase name="Test Create Compte">
+            <con:settings/>
+            <con:testStep xsi:type="con:RestTestRequestStep" name="Create Compte" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:settings/>
+                <con:config xsi:type="con:RestRequest" name="Create Compte" resourcePath="/comptes" URI="http://localhost:8082/api/banque/comptes" method="POST">
+                    <con:settings>
+                        <con:setting id="http.socket.timeout">0</con:setting>
+                        <con:setting id="http.request.timeout">0</con:setting>
+                    </con:settings>
+                    <con:parameters/>
+                    <con:representation>
+                        <con:mediaType>application/json</con:mediaType>
+                        <con:data>{
+  "solde": 5000.0,
+  "dateCreation": "2025-10-27",
+  "type": "COURANT"
+}</con:data>
+                    </con:representation>
+                </con:config>
+            </con:testStep>
+        </con:testCase>
+        <con:testCase name="Test Get Compte by ID">
+            <con:settings/>
+            <con:testStep xsi:type="con:RestTestRequestStep" name="Get Compte by ID" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:settings/>
+                <con:config xsi:type="con:RestRequest" name="Get Compte by ID" resourcePath="/comptes/{id}" URI="http://localhost:8082/api/banque/comptes/1" method="GET">
+                    <con:settings>
+                        <con:setting id="http.socket.timeout">0</con:setting>
+                        <con:setting id="http.request.timeout">0</con:setting>
+                    </con:settings>
+                    <con:parameters>
+                        <con:parameter name="id">1</con:parameter>
+                    </con:parameters>
+                    <con:representation>
+                        <con:mediaType>application/json</con:mediaType>
+                    </con:representation>
+                </con:config>
+            </con:testStep>
+        </con:testCase>
+        <con:testCase name="Test Update Compte">
+            <con:settings/>
+            <con:testStep xsi:type="con:RestTestRequestStep" name="Update Compte" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:settings/>
+                <con:config xsi:type="con:RestRequest" name="Update Compte" resourcePath="/comptes/{id}" URI="http://localhost:8082/api/banque/comptes/1" method="PUT">
+                    <con:settings>
+                        <con:setting id="http.socket.timeout">0</con:setting>
+                        <con:setting id="http.request.timeout">0</con:setting>
+                    </con:settings>
+                    <con:parameters>
+                        <con:parameter name="id">1</con:parameter>
+                    </con:parameters>
+                    <con:representation>
+                        <con:mediaType>application/json</con:mediaType>
+                        <con:data>{
+  "solde": 7500.0,
+  "dateCreation": "2025-10-27",
+  "type": "EPARGNE"
+}</con:data>
+                    </con:representation>
+                </con:config>
+            </con:testStep>
+        </con:testCase>
+        <con:testCase name="Test Delete Compte">
+            <con:settings/>
+            <con:testStep xsi:type="con:RestTestRequestStep" name="Delete Compte" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                <con:settings/>
+                <con:config xsi:type="con:RestRequest" name="Delete Compte" resourcePath="/comptes/{id}" URI="http://localhost:8082/api/banque/comptes/1" method="DELETE">
+                    <con:settings>
+                        <con:setting id="http.socket.timeout">0</con:setting>
+                        <con:setting id="http.request.timeout">0</con:setting>
+                    </con:settings>
+                    <con:parameters>
+                        <con:parameter name="id">1</con:parameter>
+                    </con:parameters>
+                    <con:representation>
+                        <con:mediaType>application/json</con:mediaType>
+                    </con:representation>
+                </con:config>
+            </con:testStep>
+        </con:testCase>
+    </con:testSuite>
+    <con:properties/>
+</con:soapui-project>
+
